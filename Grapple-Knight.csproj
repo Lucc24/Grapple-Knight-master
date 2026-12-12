@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <HollowKnightRefs>/home/idea02/.steam/debian-installation/steamapps/common/Hollow Knight/hollow_knight_Data/Managed</HollowKnightRefs>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>Grapple_Knight</RootNamespace>
+    <AssemblyName>Grapple_Knight</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="SceneBehaviours/**/*.cs" />
+    <Compile Include="SceneBehaviours/**/*.cs" Exclude="SceneBehaviours/TileMapStubs.cs;SceneBehaviours/TransitionPoint.cs;SceneBehaviours/HazardRespawnMarker.cs;SceneBehaviours/HazardRespawnTrigger.cs;SceneBehaviours/obj/**/*.cs;SceneBehaviours/bin/**/*.cs" />
+    <EmbeddedResource Include="Resources/grapple_knight_scenes" Condition="Exists('Resources/grapple_knight_scenes')" />
+
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(HollowKnightRefs)/Assembly-CSharp.dll</HintPath>
+      <Aliases>global,GameAssembly</Aliases>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(HollowKnightRefs)/Assembly-CSharp-firstpass.dll</HintPath>
+    </Reference>
+    <Reference Include="PlayMaker">
+      <HintPath>$(HollowKnightRefs)/PlayMaker.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(HollowKnightRefs)/UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(HollowKnightRefs)/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(HollowKnightRefs)/UnityEngine.AssetBundleModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>$(HollowKnightRefs)/UnityEngine.Physics2DModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyModToGame" AfterTargets="Build">
+    <MakeDir Directories="$(HollowKnightRefs)/Mods/$(AssemblyName)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(HollowKnightRefs)/Mods/$(AssemblyName)" />
+  </Target>
+</Project>

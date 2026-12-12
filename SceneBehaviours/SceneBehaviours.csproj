@@ -1,0 +1,23 @@
+
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <HollowKnightRefs>/home/idea02/.steam/debian-installation/steamapps/common/Hollow Knight/hollow_knight_Data/Managed/</HollowKnightRefs>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>Grapple_Knight</RootNamespace>
+    <AssemblyName>Grapple_Knight</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="RuntimeTransitionPoint.cs" />
+    <Compile Remove="RuntimeHazardRespawnMarker.cs" />
+    <Compile Include="../PrefabHolder.cs" Link="PrefabHolder.cs" />
+    <Reference Include="UnityEngine">
+      <HintPath>$(HollowKnightRefs)/UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(HollowKnightRefs)/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+    <Reference Include="PlayMaker">
+      <HintPath>$(HollowKnightRefs)/PlayMaker.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
